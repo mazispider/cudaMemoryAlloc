@@ -38,15 +38,15 @@ int main() {
 		return -1;
 	}
 
-	if (cudaHostAlloc((void**)&h_a, N * sizeof(unsigned int), cudaHostAllocMapped | cudaHostAllocDefault ) != cudaSuccess) {
+	if (cudaHostAlloc((void**)&h_a, N * sizeof(unsigned int), cudaHostAllocMapped ) != cudaSuccess) {
 		printf("cudaHostAlloc h_a Error!");
 		return -1;
 	}
-	if (cudaHostAlloc((void**)&h_b, N * sizeof(unsigned int), cudaHostAllocMapped | cudaHostAllocDefault ) != cudaSuccess) {
+	if (cudaHostAlloc((void**)&h_b, N * sizeof(unsigned int), cudaHostAllocMapped ) != cudaSuccess) {
 		printf("cudaHostAlloc h_b Error!");
 		return -1;
 	}
-	if (cudaHostAlloc((void**)&h_c, N * sizeof(unsigned int), cudaHostAllocMapped | cudaHostAllocDefault ) != cudaSuccess) {
+	if (cudaHostAlloc((void**)&h_c, N * sizeof(unsigned int), cudaHostAllocMapped ) != cudaSuccess) {
 		printf("cudaHostAlloc h_c Error!");
 		return -1;
 	}
