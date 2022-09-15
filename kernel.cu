@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <algorithm>
 
 
 __global__ void kernelAdd(unsigned int* a, unsigned int* b, unsigned int* c, unsigned int size) {
@@ -53,13 +54,13 @@ int main() {
 
 	fillArray(h_a, N);
 	fillArray(h_b, N);
-
+	
 	cudaHostGetDevicePointer((void**)&d_a, (void*)h_a, 0);
 	cudaHostGetDevicePointer((void**)&d_b, (void*)h_b, 0);
 	cudaHostGetDevicePointer((void**)&d_c, (void*)h_c, 0);
-
+	
 	dim3 threadPerBlock(256);
-	dim3 blockPerGrid((N + threadPerBlock.x - 1) / threadPerBlock.x);
+	dim3 blockPerGrid(std::min(2048, (int)((N + threadPerBlock.x - 1) / threadPerBlock.x)));
 
 	kernelAdd << <blockPerGrid, threadPerBlock >> > (d_a, d_b, d_c, N);
 	cudaDeviceSynchronize();
